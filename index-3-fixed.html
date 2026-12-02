@@ -997,8 +997,7 @@ if(d.t==='hello'){const db=users();if(!db[u])db[u]={nick:d.nick||u,salt:'',hash:
 else if(d.t==='msg'){if(!allowIn(u))return;const k=ckey(me,u);let mid;if(d.data){mid='m'+d.id;await idbPut(mid,new Blob([d.data],{type:d.mime||''}))}
 const ok=addMsg(k,{id:d.id,from:u,text:d.text||'',kind:d.kind,mid,t:d.ts||Date.now()});try{c.send({t:'ack',id:d.id})}catch{}
 const i=chatIdx();if(!i.includes(k)){i.push(k);saveIdx(i)}
-if(ok){if(view==='chat'&&chat===k)drawMsgs();else{toast(nickOf(u)+': '+(d.kind?(d.kind==='video'?'🎬':'📷'):d.text));if(view==='chats')drawChatList()}}}
-else if(d.t==='ack'){const k=ckey(me,u),a=msgs(k),m=a.find(x=>x.id===d.id);if(m&&!m.ok){m.ok=true;saveMsgs(k,a);if(view==='chat'&&chat===k)drawMsgs()}}}
+if(ok){if(view==='chat'&&chat===k)drawMsgs();else{toast(nickOf(u)+': '+(d.kind?(d.kind==='video'?'🎬':'📷'):d.text));if(view==='chats')drawChatList()}}}else if(d.t==='ack'){const k=ckey(me,u),a=msgs(k),m=a.find(x=>x.id===d.id);if(m&&!m.ok){m.ok=true;saveMsgs(k,a);if(view==='chat'&&chat===k)drawMsgs()}}}
 
 
 /* ---- ringtones ---- */
