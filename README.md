@@ -1,6 +1,6 @@
-# Gaghtia — защищённый мессенджер
+# ArevChat — защищённый мессенджер
 
-Мессенджер **Gaghtia** на Supabase: регистрация, профили, личные чаты, поиск, онлайн-статус, синяя галочка, блокировка, удаление аккаунтов и админ-панель владельца.
+Мессенджер **ArevChat** на Supabase: регистрация, профили, личные чаты, поиск, онлайн-статус, синяя галочка, блокировка, удаление аккаунтов и админ-панель владельца.
 
 ## Настройка
 
@@ -37,8 +37,8 @@ update public.profiles set is_owner=true, email='ваш@email' where username='�
 
 ## Структура
 
-- `index.html` — мессенджер Gaghtia
+- `index.html` — мессенджер ArevChat
 - `js/`, `css/` — код и стили
 - `panel-009uotY4oNHdm81zO4jLHn4QELA0xdd6yY2YKYkGY5ibULlATNANYJCxg3rlyi0siJ-QDk6zIJgnHduafYtUD1zb2aygm0smb0MvGM5SkLASC2rGaN_vr4XVH7TFd5WLxLJsZFJbTAt-OmNlijmVt3-0PhwYpiv0-CiVmma1/` — админ-панель
 - `supabase/schema.sql` — база, RLS и RPC
-- `legacy/gahtea-original.html` — исходный вариант интерфейса Gaghtia
+- `legacy/gahtea-original.html` — исходный вариант интерфейса ArevChat
