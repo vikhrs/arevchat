@@ -64,17 +64,15 @@ const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';r
 const jp=a=>({kty:'EC',crv:'P-256',x:a[0],y:a[1],ext:true});
 const BADGE='<span class="vb" title="Подтверждённый аккаунт"><svg viewBox="0 0 24 24"><path fill="#2f9bff" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.3l2.7 2.7L16.3 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
-function sbRequest(method,url,body){
+function sbRequest(method,url,body,contentType){
 return new Promise((resolve,reject)=>{
 const x=new XMLHttpRequest();
 x.open(method,url,true);
 x.timeout=20000;
-x.setRequestHeader('apikey',SB_KEY);
-if(body)x.setRequestHeader('Content-Type','application/json');
-x.setRequestHeader('Prefer','return=minimal');
+if(contentType)x.setRequestHeader('Content-Type',contentType);
 x.onload=()=>{
 if(x.status>=200&&x.status<300){
-if(body){resolve(null);return}
+if(method==='POST'){resolve(null);return}
 try{resolve(JSON.parse(x.responseText))}catch(e){resolve(null)}
 }else{
 let t='';
@@ -89,7 +87,10 @@ x.send(body||null);
 }
 
 async function rows(topic,since){
-const url=SB_URL+'/rest/v1/relay?select=id,msg,at&topic=eq.'+encodeURIComponent(topic)+'&order=id.asc&limit=100&id=gt.'+since+'&apikey='+encodeURIComponent(SB_KEY);
+const url=SB_URL+'/rest/v1/relay?select=id,msg,at&topic=eq.'
++encodeURIComponent(topic)
++'&order=id.asc&limit=100&id=gt.'+since
++'&apikey='+encodeURIComponent(SB_KEY);
 return await sbRequest('GET',url);
 }
 
@@ -97,7 +98,8 @@ async function allRows(topic,since,cb){let s=since;for(let g=0;g<400;g++){const 
 
 async function post(topic,msg){
 const url=SB_URL+'/rest/v1/relay?apikey='+encodeURIComponent(SB_KEY);
-return await sbRequest('POST',url,JSON.stringify({topic,msg}));
+const body='topic='+encodeURIComponent(topic)+'&msg='+encodeURIComponent(msg);
+return await sbRequest('POST',url,body,'application/x-www-form-urlencoded');
 }
 
 async function kdf(name,pass,salt,it){const base=await crypto.subtle.importKey('raw',enc.encode(name+'\n'+pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
