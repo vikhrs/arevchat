@@ -203,18 +203,18 @@ try{var b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(fun
 <div id="sheet"><div class="box" id="sheetBox"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" onerror="document.write('<script src=&quot;https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js&quot;><\/script>')"></script>
-<script src="js/runtime/00-foundation.js"></script>
-<script src="js/runtime/01-auth.js"></script>
-<script src="js/runtime/02-navigation-chat.js"></script>
-<script src="js/runtime/03-relay-security.js"></script>
-<script src="js/runtime/04-media-profile.js"></script>
-<script src="js/runtime/05-theme-stories.js"></script>
-<script src="js/runtime/06-notifications.js"></script>
-<script src="js/runtime/07-calls.js"></script>
-<script src="js/runtime/08-scheduling-import.js"></script>
-<script src="js/runtime/09-messaging-controls.js"></script>
-<script src="js/runtime/10-devices-ui.js"></script>
-<script src="js/runtime/11-event-handlers.js"></script>
+<script src="js/core/foundation.js"></script>
+<script src="js/auth/authentication.js"></script>
+<script src="js/chat/chat-interface.js"></script>
+<script src="js/transport/relay-security.js"></script>
+<script src="js/media/media-profile.js"></script>
+<script src="js/social/themes-stories.js"></script>
+<script src="js/services/notifications.js"></script>
+<script src="js/calls/call-manager.js"></script>
+<script src="js/messaging/scheduling-import.js"></script>
+<script src="js/moderation/message-controls.js"></script>
+<script src="js/devices/device-management.js"></script>
+<script src="js/app/bootstrap.js"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRefract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 </body></html>
