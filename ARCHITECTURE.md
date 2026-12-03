@@ -1,36 +1,61 @@
-# ArevChat architecture
+# Архитектура ArevChat
 
-## Active entry point
+## Точка входа
 
-- `index.html` contains the page markup and early browser setup.
-- `css/runtime.css` contains the extracted base styles and the first override layer.
-- `js/runtime/` contains the active application runtime, split into ordered files.
+- `index.html` содержит разметку приложения, раннюю настройку браузера и последовательность подключения скриптов.
+- `css/runtime.css` — активные стили.
+- `js/` — клиентский код, разложенный по функциональным областям.
 
-## Runtime loading order
+## Каталоги
 
-The runtime files are intentionally loaded as regular browser scripts, in this order:
+| Каталог | Ответственность |
+| --- | --- |
+| `core/` | общее состояние, словари, локальное хранилище, UI-хелперы |
+| `auth/` | регистрация, вход, коды доступа и жизненный цикл аккаунта |
+| `chat/` | навигация, список чатов, рендеринг переписки |
+| `transport/` | Supabase Relay, шифрование, синхронизация и административный транспорт |
+| `media/` | просмотр медиа и профильные утилиты |
+| `social/` | темы, приватность, истории и локализация |
+| `services/` | уведомления, PWA и сетевые функции |
+| `calls/` | аудио-/видеозвонки и сигнализация |
+| `messaging/` | планирование сообщений и импорт/экспорт |
+| `moderation/` | действия с сообщениями, блокировки и жалобы |
+| `devices/` | управление устройствами и оформление |
+| `app/` | обработчики DOM-событий и запуск |
 
-1. `00-foundation.js` — shared state, translations, storage and UI helpers.
-2. `01-auth.js` — registration, login and account lifecycle.
-3. `02-navigation-chat.js` — navigation, chat rendering and profiles.
-4. `03-relay-security.js` — encrypted relay, synchronization and account status.
-5. `04-media-profile.js` — media, viewer and profile utilities.
-6. `05-theme-stories.js` — themes, privacy, stories and localization.
-7. `06-notifications.js` — notifications, installation and connectivity.
-8. `07-calls.js` — audio and video calls.
-9. `08-scheduling-import.js` — scheduled messages and account import/export.
-10. `09-messaging-controls.js` — message actions, blocking and reports.
-11. `10-devices-ui.js` — interface decoration and device management.
-12. `11-event-handlers.js` — event handlers and application startup.
+## Порядок загрузки
 
-### Why these are classic scripts
+Скрипты подключены в `index.html` в следующем порядке:
 
-The existing application relies on shared top-level variables and functions. Keeping the files as regular scripts, loaded in this exact order, preserves that shared runtime scope. Do not add `type="module"`, `async`, or `defer`, and do not reorder these tags without first refactoring and testing the dependencies.
+1. `core/foundation.js`
+2. `auth/authentication.js`
+3. `chat/chat-interface.js`
+4. `transport/relay-security.js`
+5. `media/media-profile.js`
+6. `social/themes-stories.js`
+7. `services/notifications.js`
+8. `calls/call-manager.js`
+9. `messaging/scheduling-import.js`
+10. `moderation/message-controls.js`
+11. `devices/device-management.js`
+12. `app/bootstrap.js`
 
-## Preserved legacy prototype
+Порядок важен: текущий код использует общие переменные и функции верхнего уровня.
 
-The existing files `js/app.js`, `js/config.js`, `js/crypto.js`, `js/db.js`, `css/style.css`, and `supabase/schema.sql` belong to a separate earlier Supabase Auth prototype. They are not loaded by the current `index.html` runtime and were left unchanged during this refactor.
+## Почему пока используются обычные script-теги
 
-## Scope of this refactor
+Это этап структурного разделения, а не завершённый переход на ES Modules. Сейчас файлы загружаются как обычные browser scripts, потому что многие части приложения обращаются к общим top-level bindings. Добавление `type="module"`, `async` или `defer`, либо перестановка файлов без отдельного рефакторинга зависимостей может сломать запуск.
 
-This change only extracts the existing runtime and styles into separate files and documents their loading order. It does not add features, redesign screens, replace the backend, or intentionally change application behavior.
+Следующий отдельный этап — выделить явные интерфейсы между модулями, убрать неявные глобальные зависимости и перейти на ES Modules с тестами. В этом изменении поведение приложения намеренно не переписывалось.
+
+## Старый прототип
+
+`js/app.js`, `js/config.js`, `js/crypto.js`, `js/db.js`, `css/style.css` и `supabase/schema.sql` относятся к более раннему прототипу. Текущий `index.html` их не подключает. Не следует считать старую SQL-схему или старые файлы активной серверной архитектурой.
+
+## Границы и безопасность
+
+- Наличие AES-GCM в коде не является доказательством полноценного E2EE.
+- Семейный Relay использует общий секрет, известный участникам пространства.
+- Публичный канал не обеспечивает приватность личной переписки.
+- В текущем коде есть административная синхронизация данных; это нужно учитывать при любой формулировке о конфиденциальности.
+- Перед заявлением о E2EE необходимы отдельный криптографический дизайн, независимая проверка и тесты с двумя независимыми аккаунтами, включая проверку того, что сервер не может расшифровать содержимое.
