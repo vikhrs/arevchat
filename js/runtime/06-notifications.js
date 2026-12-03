@@ -1,4 +1,9 @@
 // Notifications, installation and connectivity — extracted without changing runtime logic.
+(function(){const FS=new Set(UI_FR),CY=/[А-Яа-яЁё]/,SK='.bubble:not(.sysm),#ml,.chat,.stcap,.sttxt,input,textarea,[data-nt],script,style';
+let cache={},cl='',q=[],busy=0,tmr=0,ft=0;
+const ld=l=>{if(cl===l)return;cl=l;let st={};try{st=JSON.parse(localStorage['psTrU_'+l]||'{}')}catch(e){}cache=Object.assign({},st,(window.UI_PACK||{})[l]||{},l==='hy'?UI_HY:{})};
+const sv=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage['psTrU_'+cl]=JSON.stringify(cache)}catch(e){}walk(document.body)},150)};
+async function trB(arr,c){const e=encodeURIComponent,txt=arr.join('\n');let res=null;
 try{const j=await jget('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl='+e(c)+'&dt=t&q='+e(txt));res=j[0].map(z=>z[0]).join('')}catch(x){}
 if(!res){try{const j=await jget('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ru&tl='+e(c)+'&q='+e(txt));let x=j&&j.sentences?j.sentences.map(z=>z.trans).join(''):Array.isArray(j)?(Array.isArray(j[0])?j[0][0]:j[0]):'';if(x)res=x}catch(x){}}
 if(res){const ls=res.split('\n');if(ls.length===arr.length)return arr.map((a,i)=>[a,ls[i]])}
