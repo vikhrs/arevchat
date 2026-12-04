@@ -18,18 +18,23 @@ return of(b+path,o2).then(function(r){clearTimeout(tm);if(r.status>=502&&i<bases
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ArevChat</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/jpeg" href="assets/icons/arevchat-icon.jpg">
+<link rel="apple-touch-icon" href="assets/icons/arevchat-icon.jpg">
 <meta name="theme-color" content="#0b0705">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){try{
 if(!localStorage.getItem('appCleanedV1')){try{const keep='appCleanedV1';const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==keep)keys.push(k)}keys.forEach(k=>localStorage.removeItem(k));if(window.indexedDB&&indexedDB.deleteDatabase)indexedDB.deleteDatabase('arevchatMedia');localStorage.setItem(keep,'1')}catch(e){}}
-function icon(sz,k){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,sz,sz);g.addColorStop(0,'#ff7a1a');g.addColorStop(1,'#ffb020');x.fillStyle=g;x.fillRect(0,0,sz,sz);x.fillStyle='#fff';x.shadowColor='rgba(255,255,255,.55)';x.shadowBlur=sz*.05;x.font='900 '+Math.round(sz*(k||.62))+'px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('A',sz/2,sz/2+sz*.03);return c.toDataURL('image/png')}
-var base=location.href.split('#')[0].split('?')[0];var scope=base.slice(0,base.lastIndexOf('/')+1);var i192=icon(192),i512=icon(512),m192=icon(192,.46),m512=icon(512,.46);window.__I192=i192;
-var man={name:'ArevChat',short_name:'ArevChat',id:base,start_url:location.href.split('#')[0],scope:scope,display:'standalone',orientation:'portrait',background_color:'#0b0705',theme_color:'#0b0705',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:m192,sizes:'192x192',type:'image/png',purpose:'maskable'},{src:m512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
-if(true){document.querySelectorAll('link[rel=manifest],link[rel=icon],link[rel=apple-touch-icon]').forEach(function(e){e.remove()});var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l);var a=document.createElement('link');a.rel='apple-touch-icon';a.href=i192;document.head.appendChild(a);var f=document.createElement('link');f.rel='icon';f.href=i192;document.head.appendChild(f)}}catch(e){}})();
+var logo=new Image();
+logo.onload=function(){
+ function icon(sz,scale){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,sz,sz);var d=sz*(scale||1);x.drawImage(logo,(sz-d)/2,(sz-d)/2,d,d);return c.toDataURL('image/png')}
+ var base=location.href.split('#')[0].split('?')[0];var scope=base.slice(0,base.lastIndexOf('/')+1);var i192=icon(192,1),i512=icon(512,1),m192=icon(192,.72),m512=icon(512,.72);window.__I192=i192;
+ var man={name:'ArevChat',short_name:'ArevChat',id:base,start_url:location.href.split('#')[0],scope:scope,display:'standalone',orientation:'portrait',background_color:'#0b0705',theme_color:'#0b0705',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:m192,sizes:'192x192',type:'image/png',purpose:'maskable'},{src:m512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+ document.querySelectorAll('link[rel=manifest],link[rel=icon],link[rel=apple-touch-icon]').forEach(function(e){e.remove()});var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l);var a=document.createElement('link');a.rel='apple-touch-icon';a.href=i192;document.head.appendChild(a);var f=document.createElement('link');f.rel='icon';f.href=i192;document.head.appendChild(f)
+};
+logo.src='assets/icons/arevchat-icon.jpg';
+}catch(e){}})();
 </script>
 <style>
 :root{--font:'Montserrat',system-ui,sans-serif;--bg:#0b0705;--card:#17100b;--line:#3a2314;--text:#fff1e6;--dim:#b79a85;--a:#ff7a1a;--a2:#ffb020;--red:#ff4d5e}
